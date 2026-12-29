@@ -2,9 +2,9 @@
 
 고탄성 알루미늄 합금의 광학현미경 영상에서 **Primary Si · Al₃Ni · Eutectic Si · Al**을 픽셀 단위로 분할하는 팀 프로젝트입니다. ConvNeXt-Tiny, ResNet101, U²-Net·ECA 기반 세 모델의 예측 확률을 결합합니다.
 
-**최종 Validation mIoU 81.0183% · 최고 단일 모델 대비 +0.6322%p · 20장 중 17장 개선**
+**검증 이미지 20장 mIoU 78.50% → 81.02% (+2.52%p)** · [초기 팀 베이스라인 ZIP-REF](docs/EXPERIMENT_RESULTS_KO.md)는 ImageNet ResNet34 U-Net+scSE입니다. 최종 앙상블은 최고 단일 모델(80.3861%)보다 0.6322%p 높았고, 같은 검증셋 20장 중 17장에서 개선됐습니다.
 
-Train 70장 / Validation 20장 / Test 10장의 제공 분할을 유지했습니다. 아래 성능은 모델·체크포인트·앙상블 선택에 사용한 **Validation 결과**입니다. Test 정답 기반 점수는 산출하지 않았습니다.
+Train 70장 / Validation 20장 / Test 10장의 제공 분할을 유지했습니다. 아래 성능은 모델·체크포인트·앙상블 선택에 사용한 **Validation 결과**입니다. Test 정답 기반 점수는 산출하지 않았습니다. [대회 데이터 안내](https://komap.ai/front/competition2026/process1)는 평가용 10장에 대한 mIoU 산식과 참고 성능 약 75%를 제시합니다.
 
 ## 빠른 실행
 
