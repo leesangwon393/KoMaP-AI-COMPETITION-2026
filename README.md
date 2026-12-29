@@ -6,6 +6,16 @@
 
 Train 70장 / Validation 20장 / Test 10장의 제공 분할을 유지했습니다. 아래 성능은 모델·체크포인트·앙상블 선택에 사용한 **Validation 결과**입니다. Test 정답 기반 점수는 산출하지 않았습니다.
 
+## 빠른 실행
+
+CUDA 환경, 대회 데이터, 별도 공유된 모델 가중치가 필요합니다. 환경 버전은 [environment.yaml](resources/environment.yaml), 가중치 경로는 [파일 배치 안내](resources/FINAL_MODELS.md)를 참고하세요. [settings.json](resources/settings.json)의 `data_root`, `device`, `split`을 설정한 뒤 저장소 루트에서 실행합니다.
+
+```bash
+python src/infer.py
+```
+
+세 모델의 추론 결과를 30:35:35로 합칩니다. 최종 마스크는 `run/inference/ensemble/{split}/masks/`, 확률 파일은 `probabilities/`에 저장됩니다. `split=valid`이면 20장의 검증 지표를 `metrics.json`에 기록합니다. [환경·데이터·가중치 상세 설정](#실행-상세)
+
 ## 분석 배경과 접근
 
 광학현미경 영상에서는 밝기가 유사한 상을 밝기만으로 구분하기 어렵고, 작은 입자와 가는 경계는 축소 과정에서 위치 정보가 손실될 수 있습니다. 본 프로젝트는 **원본 해상도의 문맥과 세부 형상을 함께 학습**하고, 서로 다른 세 모델의 오류를 확률 앙상블로 보완합니다.
@@ -163,7 +173,7 @@ docs/                      # 모델 설명·결과·실험 기록(Markdown)
 
 데이터, 체크포인트, 대용량 확률·마스크는 저장소에 포함하지 않습니다. main에는 최종 학습·추론에 필요한 코드만 남겼습니다. 실험 설명과 측정값은 Markdown으로 보존하고, 과거 실행 코드·설정·릴리스는 [보관 브랜치](https://github.com/leesangwon393/KoMaP-AI-COMPETITION-2026/tree/archive/experiments-before-cleanup-20261015)에 남겼습니다. [문서 안내](docs/README.md)
 
-## 실행
+## 실행 상세
 
 ### 1. 환경과 별도 가중치 준비
 
